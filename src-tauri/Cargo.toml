@@ -1,0 +1,105 @@
+[package]
+name = "codepilot-x"
+version = "0.1.0"
+description = "CodePilotX - AI-powered coding assistant"
+authors = ["CodePilotX Team"]
+license = "MIT"
+repository = ""
+edition = "2021"
+rust-version = "1.75"
+
+[lib]
+name = "codepilot_x_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "codepilot-x"
+path = "src/main.rs"
+
+[dependencies]
+# Tauri
+tauri = { version = "2.0", features = [] }
+tauri-plugin-shell = "2.0"
+tauri-plugin-dialog = "2.0"
+tauri-plugin-fs = "2.0"
+tauri-plugin-http = "2.0"
+
+# Async runtime
+tokio = { version = "1.35", features = ["full", "rt-multi-thread"] }
+tokio-stream = "0.1"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+
+# HTTP Client
+reqwest = { version = "0.12", features = ["json", "stream", "rustls-tls"] }
+eventsource-stream = "0.2"
+futures = "0.3"
+
+# Database
+sqlx = { version = "0.7", features = ["runtime-tokio-rustls", "sqlite", "migrate", "chrono", "uuid"] }
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# MCP (Model Context Protocol)
+async-trait = "0.1"
+jsonschema = "0.17"
+schemars = "0.8"
+
+# Workspace indexing
+tantivy = "0.21"
+ignore = "0.4"
+globset = "0.4"
+
+# Utilities
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.6", features = ["v4", "serde"] }
+once_cell = "1.19"
+dashmap = "5.5"
+parking_lot = "0.12"
+
+# Regex
+regex = "1.10"
+
+# Path handling
+walkdir = "2.4"
+pathdiff = "0.2"
+
+# Crypto for webhook signatures
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+
+# Configuration
+config = "0.14"
+dirs = "5.0"
+
+# Notifications
+notify = "6.1"
+
+[build-dependencies]
+tauri-build = { version = "2.0", features = [] }
+
+[dev-dependencies]
+tauri = { version = "2.0", features = ["test"] }
+tokio-test = "0.4"
+mockall = "0.12"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = 3
+strip = true
